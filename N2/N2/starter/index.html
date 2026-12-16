@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vé gửi xe tháng – Bãi xe sinh viên</title>
+  </head>
+  <body>
+    <h1>Đăng ký vé gửi xe tháng</h1>
+    <p>Bãi xe sinh viên in vé theo phiếu này; phiếu sai thông tin thì không in được vé.</p>
+    <form action="/ve-thang" method="post">
+      <p>
+        <label for="ma-sinh-vien">Mã sinh viên</label>
+        <input
+          type="text"
+          id="ma-sinh-vien"
+          name="ma_sinh_vien"
+          placeholder="SV240117"
+          pattern="SV[0-9]{6}"
+          required
+        >
+      </p>
+
+      <p>
+        <label for="so-dien-thoai">Số điện thoại</label>
+        <input
+          type="tel"
+          id="so-dien-thoai"
+          name="so_dien_thoai"
+          pattern="0[0-9]{9}"
+          required
+        >
+      </p>
+
+      <fieldset>
+        <legend>Loại xe</legend>
+        <label for="xe-dap">Xe đạp</label>
+        <input type="radio" id="xe-dap" name="loai_xe" value="xe_dap" required>
+        <label for="xe-may">Xe máy</label>
+        <input type="radio" id="xe-may" name="loai_xe" value="xe_may" required>
+      </fieldset>
+
+      <p>
+        <label for="bien-so">Biển số (xe máy)</label>
+        <input type="text" id="bien-so" name="bien_so" maxlength="12">
+      </p>
+
+      <p>
+        <label for="so-thang">Số tháng</label>
+        <input
+          type="number"
+          id="so-thang"
+          name="so_thang"
+          min="1"
+          max="6"
+          value="1"
+          required
+        >
+      </p>
+
+      <p>
+        <label for="ngay-bat-dau">Ngày bắt đầu</label>
+        <input type="date" id="ngay-bat-dau" name="ngay_bat_dau" required>
+      </p>
+
+      <p>
+        <button type="submit">Gửi phiếu</button>
+        <button type="reset">Nhập lại</button>
+      </p>
+    </form>
+  </body>
+</html>
