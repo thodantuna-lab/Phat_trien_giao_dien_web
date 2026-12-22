@@ -1,51 +1,38 @@
-## N1. Trang thông báo chuyến dã ngoại của lớp
+## N1. Trang tiêm phòng thú cưng bị cuộn ngang
 
 - Mức: Nâng cao (bắt buộc khi được giao)
 - Mức AI: AI-0
-- Kiến thức: dựng cả trang từ tệp trống: bộ khung, tiêu đề ba cấp, danh sách, nhấn mạnh, trích dẫn (Lesson 02, 03)
+- Kiến thức: `%` cho bề rộng, `rem` cho chữ (Lesson 01); `box-sizing: border-box`, căn giữa khối (Lesson 02)
 
-**Bối cảnh.** Lớp CNTT1 sắp đi dã ngoại. Thông tin nằm rải trong nhóm chat nên tuần nào cũng có bạn hỏi lại giờ tập trung; năm ngoái ba bạn đóng tiền muộn, lớp phải đổi xe. Lớp trưởng gom nội dung vào một tệp văn bản, nhờ bạn dựng thành trang để ghim lên nhóm.
+**Bối cảnh.** Phòng khám thú y Đuôi Ngắn có trang lịch tiêm phòng dựng trên máy tính để bàn. Trên điện thoại phải kéo ngang mới thấy cột giá; một bác đặt Cỡ chữ: Lớn mà chữ vẫn nhỏ. Bác sĩ muốn trang vừa mọi màn hình, chữ lớn theo cài đặt, ở cỡ Trung bình trông như cũ.
 
-**Giao diện mẫu.** Trang bạn nộp, mở ở chế độ thiết bị 390 px, phải trông như ảnh dưới đây (kể cả tên trên tab). Dải đỏ và số bên phải chỉ để chú thích, không thuộc trang. Trang không dùng CSS.
+**Giao diện mẫu.** Trang hoàn thành phải trông như ảnh dưới đây (thanh trên cùng của ảnh là tên tab). Ảnh để đối chiếu; yêu cầu chấm vẫn theo đề.
 
-![Giao diện mẫu N1 ở 390 px, có đánh số vùng](mau/mau_390.png)
+Ở điện thoại (390 px):
 
-| Vùng | Trên trang |
-|---|---|
-| 1 | Tiêu đề lớn nhất |
-| 2 | Đoạn mở đầu; chỉ cụm ghi hạn đóng tiền in đậm |
-| 3 | Mục lớn và ba mốc đánh số |
-| 4 | Mục lớn có hai mục con bên dưới |
-| 5 | Mục con và danh sách chấm tròn |
-| 6 | Mục con và danh sách chấm tròn |
-| 7 | Mục lớn và một đoạn văn |
-| 8 | Một đoạn dẫn, bên dưới là lời trích dẫn (thụt vào) |
+![Giao diện mẫu N1, 390 px](mau/mau_390.png)
 
-Cùng trang đó ở màn hình máy tính 1280 px:
+Ở máy tính (1280 px):
 
-![Giao diện mẫu N1 ở 1280 px](mau/mau_1280.png)
+![Giao diện mẫu N1, 1280 px](mau/mau_1280.png)
 
+**Yêu cầu.** Sửa `css/style.css` (không sửa HTML):
 
-**Yêu cầu.** Từ tệp trống, dựng trang HTML chuẩn chứa đủ nội dung của `noi_dung.txt`, không đổi câu chữ:
-
-- Ba mục lớn: "Lịch trình", "Chuẩn bị", "Chi phí". "Chuẩn bị" có hai mục con: "Đồ cá nhân", "Đồ dùng chung của tổ".
-- Lịch trình là ba mốc nối tiếp theo thời gian; hai nhóm đồ thì thứ tự không quan trọng.
-- Trong câu hạn đóng tiền, chỉ cụm ghi ngày hạn là điều không được bỏ qua.
-- Lời nhắn của lớp trưởng là câu chép nguyên văn từ nơi khác.
+- Trang không cuộn ngang ở 390 px và 1280 px: nội dung chính rộng 90% phần tử cha, nằm giữa; thêm quy tắc đầu tệp để mọi `width` tính cả đệm và viền. Quy tắc `.booking-box` giữ nguyên.
+- Mọi `font-size` đổi sang `rem`, đúng cỡ hiện tại ở cỡ chữ Trung bình. Đệm, lề, viền giữ `px`.
 
 Tệp phát: `N1.zip` (link sẽ gắn trên LMS).
 
-**Đầu vào.** `starter/index.html` (trống), `starter/noi_dung.txt`.
+**Đầu vào.** `starter/index.html`, `starter/css/style.css`.
 
-**Đầu ra.** Tệp `index.html`. Ví dụ: đọc riêng các tiêu đề ra dàn ý
+**Đầu ra.** `css/style.css` và `tra_loi.md` gồm bảng dưới (đo trước và sau khi sửa, chế độ thiết bị 390 px) và hai câu: vì sao khung đặt lịch rộng 100% mà vẫn tràn; vì sao đệm, viền giữ `px` vẫn ổn khi chữ lớn theo cài đặt.
 
-```text
-Dã ngoại Đồi Thông Reo
-  Lịch trình
-  Chuẩn bị
-    Đồ cá nhân
-    Đồ dùng chung của tổ
-  Chi phí
-```
+| Đo | Trước khi sửa | Sau khi sửa |
+|---|---|---|
+| Bề rộng `main` | 960 px | ... |
+| Bề rộng khung đặt lịch tính đến viền | ... | ... |
+| Mép phải khung đặt lịch (lề trái của nó cộng bề rộng tính đến viền) so với mép màn hình 390 px | ... | ... |
+| Có phải kéo ngang mới đọc hết trang | Có | ... |
+| `font-size` của `h1` ở cỡ Trung bình / cỡ Lớn | ... | ... |
 
 **Tự kiểm.** Trong thư mục `N1`, chạy `python kiem_tra.py`.
