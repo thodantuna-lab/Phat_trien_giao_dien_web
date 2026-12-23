@@ -1,0 +1,172 @@
+/* =====================================================================
+   BÀI THI CSS CƠ BẢN - THỜI GIAN: 30 PHÚT
+
+   Quy định:
+   - Chỉ viết CSS trong file này (bai_thi.css). KHÔNG sửa file bai_thi.html.
+   - Không dùng internet, không dùng CSS framework hay thư viện ngoài.
+   - Không dùng !important.
+
+   Thời gian gợi ý: mỗi phần khoảng 6 phút.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   PHẦN 1: BỘ CHỌN VÀ THUỘC TÍNH
+   --------------------------------------------------------------------- */
+
+/* CÂU 1:
+   a) Tất cả đoạn văn (thẻ p) nằm bên trong phần tử có id "content"
+      phải có màu chữ xám đậm #333.
+
+   b) Chỉ mục đầu tiên trong danh sách có class "menu" (mục li có class
+      "item") được tô nền màu vàng nhạt #fff3cd. */
+   p {
+      color: #333;
+   }
+   .menu .item:first-child {
+      background-color: #fff3cd;
+   }  
+      
+
+
+/* CÂU 2:
+   a) Các liên kết có thuộc tính target="_blank" (mở tab mới) phải có
+      chữ màu đỏ #c0392b.
+   b) Danh sách có class "menu" không hiển thị dấu chấm đầu dòng,
+      không có khoảng cách thừa xung quanh. */
+nav a[target="_blank"] {
+   color:#c0392b ;
+}
+.menu {
+   list-style-type:none ;
+   margin:0 ;
+   padding:0 ;
+}
+
+/* ---------------------------------------------------------------------
+   PHẦN 2: FONT CHỮ VÀ MÀU SẮC
+   --------------------------------------------------------------------- */
+
+/* CÂU 3: Tiêu đề h1 có class "title":
+   - cỡ chữ 28px, chữ in đậm;
+   - màu xanh đậm #1f4e79;
+   - font chữ ưu tiên Georgia, nếu không có thì dùng font serif bất kỳ. */
+.title {
+   font-size: 28px;
+   font-weight: bold;
+   color: #1f4e79;
+   font-family: Georgia, serif;
+}
+
+/* CÂU 4:
+   a) Đoạn văn có class "intro": cỡ chữ 18px, khoảng cách giữa các
+      dòng bằng 1,6 lần cỡ chữ, chữ nghiêng.
+   b) Đoạn văn có class "label": toàn bộ chữ viết HOA, giãn chữ ra
+      khoảng 2px giữa các ký tự. */
+.intro {
+   font-size: 18px;
+   line-height: 1.6;
+   font-style: italic;
+}
+.label {
+   text-transform: uppercase;
+   letter-spacing: 2px;
+}
+
+/* ---------------------------------------------------------------------
+   PHẦN 3: ĐƠN VỊ ĐO
+   --------------------------------------------------------------------- */
+
+/* CÂU 5: Khối có class "hero":
+   - chiều rộng bằng 60% chiều rộng của khối chứa nó;
+   - chiều cao 120px;
+   - khoảng đệm bên trong bằng 1 lần cỡ chữ của chính khối đó;
+   - cỡ chữ 1,25 lần cỡ chữ gốc của trang;
+   - nền màu xanh nhạt #d6eaf8. */
+.hero {
+   width: 60%;
+   height: 120px;
+   padding: 1em;
+   font-size: 1.25rem;
+   background-color: #d6eaf8;
+}
+
+/* CÂU 6:
+   a) Khối có class "stat" có cỡ chữ 20px. Chữ số có class "num" nằm
+      trong khối đó phải có cỡ chữ gấp 2 lần cỡ chữ của khối "stat".
+   b) Khối có class "bar": chiều rộng bằng 50% chiều rộng màn hình,
+      chiều cao bằng 10% chiều cao màn hình, nền màu tím #9b59b6. */
+
+
+/* ---------------------------------------------------------------------
+   PHẦN 4: MÔ HÌNH HỘP (BOX MODEL)
+   --------------------------------------------------------------------- */
+
+/* CÂU 7: Khối có class "card":
+   - chiều rộng tổng cộng (tính cả khoảng đệm và viền) đúng 300px;
+   - khoảng đệm bên trong 20px trên mọi phía;
+   - viền liền nét dày 2px màu xanh đậm #1f4e79;
+   - cách đều trên dưới 16px, và tự căn giữa theo chiều ngang. */
+.card {
+   width: 300px;
+   padding: 20px;
+   border: 2px solid #1f4e79;
+   margin: 16px auto;
+}
+
+/* CÂU 8:
+   a) Tiêu đề h3 nằm trong khối "card": không có khoảng cách phía trên,
+      cách đoạn văn bên dưới 8px.
+   b) Đoạn văn nằm trong khối "card": không có khoảng cách xung quanh. */
+
+
+/* ---------------------------------------------------------------------
+   PHẦN 5: ĐỊNH VỊ (POSITION)
+   --------------------------------------------------------------------- */
+
+/* CÂU 9:
+   a) Khối có class "frame" cao 100px, có viền nét đứt màu xám #999.
+      Khối này đóng vai trò là mốc để badge bên trong định vị theo.
+   b) Nhãn có class "badge" nằm sát góc trên bên phải của khối "frame",
+      cách mép trên 8px và cách mép phải 8px. Nền đỏ #e74c3c, chữ trắng,
+      đệm trong 2px theo chiều dọc và 8px theo chiều ngang.
+   c) Đoạn văn có class "shift" bị dịch so với vị trí bình thường:
+      xuống dưới 20px và sang phải 30px. Vị trí gốc vẫn được giữ chỗ. */
+.frame {
+   height: 100px;
+   border: 1px dashed #999;
+   position: relative;
+}
+.badge {
+   position: absolute;
+   top: 8px;
+   right: 8px;
+   background-color: #e74c3c;
+   color: #ffffff;
+   padding: 2px 8px;
+}
+.shift {
+   position: relative;
+   top: 20px;
+   left: 30px;
+}
+
+/* CÂU 10:
+   a) Thanh điều hướng có class "topbar": luôn dính ở mép trên của màn
+      hình khi người dùng cuộn trang. Nền xanh đậm #1f4e79, chữ trắng,
+      đệm trong 12px theo chiều dọc và 24px theo chiều ngang.
+   b) Khung thông báo có class "toast": luôn nằm cố định ở góc dưới bên
+      phải màn hình, cách mép dưới 16px và mép phải 16px, không di
+      chuyển khi cuộn trang. Nền xám đen #333, chữ trắng, đệm trong
+      8px theo chiều dọc và 16px theo chiều ngang. */
+      .topbar {
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 100%;
+         background-color: #1f4e79;
+         color: #ffffff;
+         padding: 12px 24px;
+
+         
+      }
